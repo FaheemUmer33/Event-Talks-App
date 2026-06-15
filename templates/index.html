@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BigQuery Release Notes Dashboard</title>
+  <meta name="description" content="A premium glassmorphic dashboard tracking Google BigQuery release notes and updates with direct Twitter/X sharing integrations.">
+  
+  <!-- Modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  
+  <!-- Glowing Background Orbs -->
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="bq-logo" viewBox="0 0 24 24" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.333 14.667v4.666c0 .734-.6 1.334-1.333 1.334H4.667c-.734 0-1.334-.6-1.334-1.334V4.667c0-.734.6-1.334 1.334-1.334h9.333v2H4.667v14.667h13.333V14.667h2z" fill="currentColor"/>
+          <path d="M18 3v4.667h-2V3h2zm0-2h-2v2h2V1zm4.667 4.667v2h-2v-2h2zm-2 0V3h2v2c0 1.1-.9 2-2 2zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0-2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" fill="currentColor"/>
+        </svg>
+        <div class="title-meta">
+          <h1 id="app-title">BigQuery Releases</h1>
+          <p class="subtitle" id="feed-status">Loading feed details...</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <div class="cache-badge" id="cache-indicator" style="display: none;">Cached</div>
+        <button id="refresh-btn" class="btn btn-primary" aria-label="Refresh Release Notes">
+          <svg class="icon spinner-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content-grid" id="notes-container">
+      <!-- Loading State -->
+      <div class="loading-state" id="global-loading">
+        <div class="loader"></div>
+        <p>Fetching latest updates from Google Cloud...</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Data parsed from <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" rel="noopener">Google BigQuery Release Feed</a>.</p>
+    </footer>
+  </div>
+
+  <!-- Twitter / X Share Dialog -->
+  <dialog id="tweetDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="dialogTitle">Share on X / Twitter</h2>
+        <button class="close-btn" onclick="document.getElementById('tweetDialog').close()" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label for="tweet-textarea">Review and customize your draft before posting:</label>
+        <textarea id="tweet-textarea" rows="8" maxlength="280"></textarea>
+        <div class="character-count-container">
+          <span id="char-counter">0 / 280</span>
+        </div>
+        
+        <div class="tweet-preview-card">
+          <div class="avatar">BQ</div>
+          <div class="preview-content">
+            <span class="username">BigQuery Updates <span class="handle">@bq_notes</span></span>
+            <p id="preview-text-rendered"></p>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('tweetDialog').close()">Cancel</button>
+        <button id="post-tweet-btn" class="btn btn-twitter">
+          <svg class="x-logo-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>Post to X</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
